@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { t } from '../../i18n';
-import { waLink } from '../../lib';
+import { waLink, u } from '../../lib';
 
 export async function getStaticPaths() {
   const courses = await getCollection('courses', c => c.data.active);
@@ -15,7 +15,7 @@ const { Content } = await render(course);
 <Base title={d.title} description={d.summary}>
   <section class="page-hero">
     <div class="wrap">
-      <div class="eyebrow"><a href="/courses" style="color:inherit;text-decoration:none">← {t('nav.courses')}</a> · {d.theme}</div>
+      <div class="eyebrow"><a href={u('/courses')} style="color:inherit;text-decoration:none">← {t('nav.courses')}</a> · {d.theme}</div>
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
       {d.hrdc && <span class="badge green">{t('courses.hrdc')}</span>}
@@ -24,7 +24,7 @@ const { Content } = await render(course);
   <section class="section">
     <div class="wrap detail">
       <div class="prose">
-        {d.image && <img src={d.image} alt={d.title} style="border-radius:12px;margin-bottom:24px" />}
+        {d.image && <img src={u(d.image)} alt={d.title} style="border-radius:12px;margin-bottom:24px" />}
         <Content />
         {d.outcomes && d.outcomes.length > 0 && (<>
           <h2>{t('courses.outcomes')}</h2>
@@ -42,7 +42,7 @@ const { Content } = await render(course);
         <strong style="color:var(--navy)">{t('courses.interested')}</strong>
         <p style="font-size:.92rem;color:var(--muted);margin:6px 0 4px">{t('courses.interestedText')}</p>
         <a class="btn btn-wa" href={waLink(d.title)} target="_blank" rel="noopener">{t('cta.whatsapp')}</a>
-        <a class="btn btn-ghost" href={`/contact?program=${course.id}`}>{t('cta.enquire')}</a>
+        <a class="btn btn-ghost" href={u(`/contact?program=${course.id}`)}>{t('cta.enquire')}</a>
       </aside>
     </div>
   </section>
