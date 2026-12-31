@@ -4,7 +4,7 @@ import CourseCard from '../components/CourseCard.astro';
 import EventRow from '../components/EventRow.astro';
 import { getCollection } from 'astro:content';
 import { t } from '../i18n';
-import { site, waLink } from '../lib';
+import { site, waLink, u } from '../lib';
 
 const courses = (await getCollection('courses', c => c.data.active)).sort((a, b) => a.data.order - b.data.order);
 const featured = courses.filter(c => c.data.featured).slice(0, 3);
@@ -13,22 +13,33 @@ const events = (await getCollection('events')).filter(e => e.data.date >= today 
 const testimonials = (await getCollection('testimonials')).slice(0, 3);
 ---
 <Base>
-  <section class={`hero${site.heroImage ? ' with-image' : ''}`} style={site.heroImage ? `background-image:linear-gradient(90deg,rgba(20,35,60,.92),rgba(20,35,60,.55)),url(${site.heroImage})` : ''}>
-    <div class="wrap">
-      <div class="eyebrow">{site.tagline}</div>
-      <h1>{site.heroTitle}</h1>
-      <p>{site.heroText}</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/courses">{t('cta.viewPrograms')}</a>
-        <a class="btn btn-light" href={waLink()} target="_blank" rel="noopener">{t('cta.whatsapp')}</a>
+  <section class={`hero${site.heroImage ? ' with-image' : ''}`} style={site.heroImage ? `background-image:linear-gradient(90deg,rgba(20,35,60,.92),rgba(20,35,60,.55)),url('${encodeURI(u(site.heroImage))}')` : ''}>
+    <div class={`wrap${site.heroPhoto ? ' hero-grid' : ''}`}>
+      <div>
+        <div class="eyebrow">{site.heroEyebrow || site.tagline}</div>
+        <h1>{site.heroTitle}</h1>
+        <p>{site.heroText}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={waLink('a discovery call')} target="_blank" rel="noopener">{t('cta.discovery')}</a>
+          <a class="btn btn-light" href={u('/courses')}>{t('cta.viewPrograms')}</a>
+        </div>
       </div>
+      {site.heroPhoto && <img class="hero-photo" src={u(site.heroPhoto)} alt={`${site.siteName}, ${site.tagline}`} />}
     </div>
   </section>
 
-  <section class="section" style="padding:36px 0">
+  {site.stats?.length > 0 && (
+    <section class="stats-band">
+      <div class="wrap stats">
+        {site.stats.map((s: { value: string; label: string }) => <div><b>{s.value}</b><span>{s.label}</span></div>)}
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding:40px 0">
     <div class="wrap">
       <div class="eyebrow">{t('home.credentials')}</div>
-      <div class="creds">{site.credentials.map((c: string) => <span class="cred">{c}</span>)}</div>
+      <div class="creds">{site.credentials.map((c: { name: string; detail?: string }) => <span class="cred" title={c.detail}>{c.name}</span>)}</div>
     </div>
   </section>
 
@@ -37,9 +48,22 @@ const testimonials = (await getCollection('testimonials')).slice(0, 3);
       <div class="eyebrow">{t('nav.courses')}</div>
       <h2>{t('home.featured')}</h2>
       <div class="grid" style="margin-top:24px">{featured.map(c => <CourseCard course={c} />)}</div>
-      <div class="btn-row"><a class="btn btn-ghost" href="/courses">{t('cta.viewAll')} →</a></div>
+      <div class="btn-row"><a class="btn btn-ghost" href={u('/courses')}>{t('cta.viewAll')} →</a></div>
     </div>
   </section>
+
+  {site.process?.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="eyebrow">{t('home.processEyebrow')}</div>
+        <h2>{t('home.processTitle')}</h2>
+        <p class="lead">{t('home.processIntro')}</p>
+        <ol class="steps">
+          {site.process.map((p: { title: string; text: string }) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+        </ol>
+      </div>
+    </section>
+  )}
 
   {events.length > 0 && (
     <section class="section">
@@ -68,7 +92,7 @@ const testimonials = (await getCollection('testimonials')).slice(0, 3);
         <div><h2>{t('home.ctaTitle')}</h2><p>{t('home.ctaText')}</p></div>
         <div class="btn-row" style="margin:0">
           <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">{t('cta.whatsapp')}</a>
-          <a class="btn btn-light" href="/contact">{t('cta.enquire')}</a>
+          <a class="btn btn-light" href={u('/contact')}>{t('cta.enquire')}</a>
         </div>
       </div>
     </div>

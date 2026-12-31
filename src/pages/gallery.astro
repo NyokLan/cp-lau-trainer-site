@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { t } from '../i18n';
@@ -16,7 +17,7 @@ const photos: { image: string; caption?: string }[] = gallery.photos ?? [];
         : <div class="empty" style="margin-top:20px">{t('gallery.noTestimonials')}</div>}
       <h2 style="margin-top:56px">Gallery</h2>
       {photos.length
-        ? <div class="photos" style="margin-top:20px">{photos.map(p => <figure><img src={p.image} alt={p.caption || ''} loading="lazy" />{p.caption && <figcaption>{p.caption}</figcaption>}</figure>)}</div>
+        ? <div class="photos" style="margin-top:20px">{photos.map(p => <figure><img src={u(p.image)} alt={p.caption || ''} loading="lazy" />{p.caption && <figcaption>{p.caption}</figcaption>}</figure>)}</div>
         : <div class="empty" style="margin-top:20px">{t('gallery.noPhotos')}</div>}
     </div>
   </section>
