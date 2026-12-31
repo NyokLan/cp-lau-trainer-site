@@ -2,8 +2,10 @@
 # Before deployment: set `repo` to the real GitHub repository (owner/name).
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/cp-lau-trainer-site
+  repo: NyokLan/cp-lau-trainer-site
   branch: main
+  # "Sign in with GitHub" login helper: uncomment and paste your Worker URL
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
 
 # Uncomment to require review before changes go live (Draft -> Ready -> Published).
 # publish_mode: editorial_workflow
@@ -111,10 +113,31 @@ collections:
           - { label: Location, name: location, widget: string }
           - { label: LinkedIn URL, name: linkedin, widget: string, required: false }
           - { label: Enquiry form endpoint (Formspree/Tally), name: formEndpoint, widget: string, required: false, hint: "Leave blank to send enquiries via the visitor's email app" }
+          - { label: Homepage small heading, name: heroEyebrow, widget: string, required: false }
           - { label: Homepage headline, name: heroTitle, widget: string }
           - { label: Homepage intro text, name: heroText, widget: text }
-          - { label: Homepage banner image, name: heroImage, widget: image, required: false }
-          - { label: Credentials, name: credentials, widget: list, field: { label: Credential, name: credential, widget: string } }
+          - { label: Homepage photo (beside headline), name: heroPhoto, widget: image, required: false }
+          - { label: Homepage banner background image, name: heroImage, widget: image, required: false }
+          - label: Key figures
+            name: stats
+            widget: list
+            required: false
+            fields:
+              - { label: Figure, name: value, widget: string }
+              - { label: Label, name: label, widget: string }
+          - label: How we work (steps)
+            name: process
+            widget: list
+            required: false
+            fields:
+              - { label: Step title, name: title, widget: string }
+              - { label: Description, name: text, widget: text }
+          - label: Credentials
+            name: credentials
+            widget: list
+            fields:
+              - { label: Credential, name: name, widget: string }
+              - { label: Detail (issuer or dates), name: detail, widget: string, required: false }
       - name: about
         label: About page
         file: src/content/about/about.md
