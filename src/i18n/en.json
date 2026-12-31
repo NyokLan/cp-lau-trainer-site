@@ -11,7 +11,7 @@
   "cta.viewAll": "View all programs",
   "cta.details": "View details",
   "courses.title": "Training Programs",
-  "courses.intro": "Leadership, communication and DISC-based programs for organisations. Every program can be tailored to your team. Contact us to discuss the format, dates and fees.",
+  "courses.intro": "Every program is customized to your organization's context and delivered on-site or virtually. Contact us to discuss the format, dates and fees.",
   "courses.all": "All",
   "courses.priceOnRequest": "Price on request",
   "courses.hrdc": "HRD Corp claimable",
@@ -30,10 +30,10 @@
   "events.register": "Register interest",
   "home.featured": "Featured programs",
   "home.upcoming": "Upcoming events",
-  "home.credentials": "Credentials",
+  "home.credentials": "Certified & accredited",
   "home.testimonials": "What participants say",
-  "home.ctaTitle": "Let's design the right program for your team",
-  "home.ctaText": "Tell us about your team, goals and timeline. We will propose a training plan that fits.",
+  "home.ctaTitle": "Bring this program to your team",
+  "home.ctaText": "Whether you're a company looking to upskill your leaders, or an individual seeking coaching, tell me a bit about what you need.",
   "gallery.title": "Testimonials & Gallery",
   "gallery.noTestimonials": "Testimonials will appear here soon.",
   "gallery.noPhotos": "Photos from past trainings will appear here soon.",
@@ -52,5 +52,9 @@
   "contact.form.dates": "Preferred dates",
   "contact.form.message": "Message",
   "contact.form.submit": "Send enquiry",
-  "footer.rights": "All rights reserved."
+  "footer.rights": "All rights reserved.",
+  "cta.discovery": "Book a Discovery Call",
+  "home.processEyebrow": "How we work together",
+  "home.processTitle": "From first conversation to lasting change",
+  "home.processIntro": "Every engagement moves through the same four steps — it keeps things clear, and nothing gets rushed."
 }
