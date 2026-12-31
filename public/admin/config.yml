@@ -1,0 +1,139 @@
+# Sveltia CMS configuration for the CP Lau Trainer Site.
+# Before deployment: set `repo` to the real GitHub repository (owner/name).
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/cp-lau-trainer-site
+  branch: main
+
+# Uncomment to require review before changes go live (Draft -> Ready -> Published).
+# publish_mode: editorial_workflow
+
+media_folder: public/uploads
+public_folder: /uploads
+
+# Bilingual-ready: to add Mandarin later, uncomment and set i18n: true on collections.
+# i18n:
+#   structure: multiple_folders
+#   locales: [en, zh]
+#   default_locale: en
+
+collections:
+  - name: courses
+    label: Courses
+    label_singular: Course
+    folder: src/content/courses
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{theme}})"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: One-line summary, name: summary, widget: string }
+      - label: Theme
+        name: theme
+        widget: select
+        options: [DISC, Leadership, Communication, Project Leadership]
+        default: Leadership
+      - { label: Duration, name: duration, widget: string, required: false, hint: "e.g. 2 days (9am–5pm)" }
+      - { label: Who it is for, name: audience, widget: string, required: false }
+      - { label: Learning outcomes, name: outcomes, widget: list, required: false, field: { label: Outcome, name: outcome, widget: string } }
+      - label: Delivery mode
+        name: delivery
+        widget: select
+        multiple: true
+        required: false
+        options: [In-house, Public workshop, Online]
+      - label: Language
+        name: language
+        widget: select
+        required: false
+        options: [English, Mandarin, English & Mandarin]
+      - { label: Price text (optional), name: price, widget: string, required: false, hint: "e.g. From RM1,500 / pax. Leave blank to show 'Price on request'." }
+      - { label: HRD Corp claimable, name: hrdc, widget: boolean, default: false }
+      - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Show on homepage, name: featured, widget: boolean, default: false }
+      - { label: Active (visible on site), name: active, widget: boolean, default: true }
+      - { label: Display order, name: order, widget: number, value_type: int, default: 99 }
+      - { label: Full description, name: body, widget: markdown }
+
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: src/content/events
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}} ({{status}})"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { label: Time, name: time, widget: string, required: false, hint: "e.g. 9:00 am – 5:00 pm" }
+      - { label: Venue or online link, name: venue, widget: string, required: false }
+      - label: Linked course
+        name: course
+        widget: relation
+        collection: courses
+        search_fields: [title]
+        value_field: "{{slug}}"
+        display_fields: [title]
+        required: false
+      - { label: Status, name: status, widget: select, options: [Open, Full, Completed], default: Open }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Details, name: body, widget: markdown, required: false }
+
+  - name: testimonials
+    label: Testimonials
+    label_singular: Testimonial
+    folder: src/content/testimonials
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{name}} – {{company}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Company / role, name: company, widget: string, required: false }
+      - { label: Quote, name: quote, widget: text }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Program attended, name: course, widget: relation, collection: courses, search_fields: [title], value_field: "{{slug}}", display_fields: [title], required: false }
+
+  - name: pages
+    label: Pages & Settings
+    files:
+      - name: site
+        label: Site settings (contact details, homepage)
+        file: src/content/settings/site.json
+        fields:
+          - { label: Site name, name: siteName, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: WhatsApp number, name: whatsapp, widget: string, hint: "Country code + number, digits only, e.g. 60123456789" }
+          - { label: WhatsApp greeting, name: whatsappMessage, widget: string, hint: "The course name is added after this text" }
+          - { label: Phone (displayed), name: phone, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: Location, name: location, widget: string }
+          - { label: LinkedIn URL, name: linkedin, widget: string, required: false }
+          - { label: Enquiry form endpoint (Formspree/Tally), name: formEndpoint, widget: string, required: false, hint: "Leave blank to send enquiries via the visitor's email app" }
+          - { label: Homepage headline, name: heroTitle, widget: string }
+          - { label: Homepage intro text, name: heroText, widget: text }
+          - { label: Homepage banner image, name: heroImage, widget: image, required: false }
+          - { label: Credentials, name: credentials, widget: list, field: { label: Credential, name: credential, widget: string } }
+      - name: about
+        label: About page
+        file: src/content/about/about.md
+        fields:
+          - { label: Page title, name: title, widget: string }
+          - { label: Full name, name: fullName, widget: string }
+          - { label: Role, name: role, widget: string }
+          - { label: Photo, name: photo, widget: image, required: false }
+          - { label: Mission statement, name: mission, widget: text }
+          - { label: Experience highlights, name: highlights, widget: list, field: { label: Highlight, name: highlight, widget: string } }
+          - { label: Profile text, name: body, widget: markdown }
+      - name: gallery
+        label: Gallery
+        file: src/content/gallery/gallery.json
+        fields:
+          - label: Photos
+            name: photos
+            widget: list
+            required: false
+            fields:
+              - { label: Image, name: image, widget: image }
+              - { label: Caption, name: caption, widget: string, required: false }
