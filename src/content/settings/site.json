@@ -1,21 +1,34 @@
 {
   "siteName": "CP Lau",
   "tagline": "Corporate Trainer, Speaker & Leadership Coach",
-  "whatsapp": "60123456789",
+  "whatsapp": "60122950910",
   "whatsappMessage": "Hi CP Lau, I would like to enquire about",
-  "phone": "+60 12-345 6789",
-  "email": "hello@example.com",
+  "phone": "+60 12-295 0910",
+  "email": "cpl2ktest@yahoo.com",
   "location": "Selangor, Malaysia",
   "linkedin": "https://www.linkedin.com/in/lauchuenpang",
   "formEndpoint": "",
-  "heroTitle": "Helping leaders see themselves clearly, connect deeply and lead powerfully",
-  "heroText": "Leadership, communication and DISC programs for multinationals and SMEs, delivered in English and Mandarin.",
+  "heroEyebrow": "HRD Corp Accredited Trainer · PMP® · DISC Flow Certified",
+  "heroTitle": "Helping leaders see themselves clearly, connect deeply, and lead powerfully.",
+  "heroText": "CP Lau is a corporate trainer, speaker, and leadership coach partnering with organizations across Malaysia to build leaders with confidence, emotional intelligence, and purpose.",
   "heroImage": "",
+  "heroPhoto": "/uploads/cp-lau-portrait.jpg",
+  "stats": [
+    { "value": "Since 2018", "label": "As an accredited trainer" },
+    { "value": "20+ yrs", "label": "Business & project leadership" },
+    { "value": "6", "label": "Signature training programs" }
+  ],
+  "process": [
+    { "title": "Discovery Call", "text": "We talk through what your team is facing, and whether DISC or leadership coaching is the right fit." },
+    { "title": "Program Design", "text": "I shape the content, format, and pace around your goals — not a generic slide deck." },
+    { "title": "Delivery", "text": "On-site or virtual, in English or Mandarin, from a single workshop to a multi-month series." },
+    { "title": "Follow-Through", "text": "A short debrief after the program so what changed in the room keeps showing up back at work." }
+  ],
   "credentials": [
-    "HRD Corp Accredited Trainer",
-    "Project Management Professional (PMP)",
-    "DISC Flow Certified Trainer",
-    "Certified Practitioner of NLP (ABNLP)",
-    "Distinguished Toastmaster"
+    { "name": "HRD Corp Accredited Trainer", "detail": "Apr 2025 – Apr 2028" },
+    { "name": "PMP® Certified", "detail": "Project Management Institute" },
+    { "name": "DISC Flow Certified Trainer", "detail": "Profiling & Facilitation" },
+    { "name": "Certified NLP Practitioner", "detail": "ABNLP · Nov 2025" },
+    { "name": "Distinguished Toastmaster", "detail": "Toastmasters International" }
   ]
 }
