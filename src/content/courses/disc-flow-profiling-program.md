@@ -1,6 +1,6 @@
 ---
 title: DISC Flow Profiling Program
-summary: Build self-awareness and strengthen team dynamics.
+summary: Build self-awareness and strengthen team dynamics using validated DISC profiling.
 theme: DISC
 featured: true
 active: true
