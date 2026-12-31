@@ -1,5 +1,10 @@
 import site from './content/settings/site.json';
 
+/** Site base path ('' normally, '/cp-lau-trainer-site' on a GitHub Pages project site). */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+/** Prefix an internal path or uploaded image (e.g. '/courses', '/uploads/x.jpg') with the base path. */
+export const u = (p?: string) => (p && p.startsWith('/') && !p.startsWith('//') ? BASE + p : p || '');
+
 /** WhatsApp click-to-chat link with an optional subject (e.g. a course name). */
 export function waLink(subject?: string): string {
   const number = String(site.whatsapp).replace(/[^0-9]/g, '');
