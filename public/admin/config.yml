@@ -4,8 +4,8 @@ backend:
   name: github
   repo: NyokLan/cp-lau-trainer-site
   branch: main
-  # "Sign in with GitHub" login helper: uncomment and paste your Worker URL
-  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  # "Sign in with GitHub" login helper (Cloudflare Worker)
+  base_url: https://sveltia-cms-auth.lownyoklan.workers.dev
 
 # Uncomment to require review before changes go live (Draft -> Ready -> Published).
 # publish_mode: editorial_workflow
