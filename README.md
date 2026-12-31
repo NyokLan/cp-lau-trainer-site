@@ -6,7 +6,7 @@ This is a static website built with Astro. Content is edited in Sveltia CMS at `
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321
+npm run dev      # site: http://localhost:4321  admin: http://localhost:4321/admin/index.html
 npm run build    # output in dist/
 ```
 
@@ -51,3 +51,13 @@ In `public/admin/config.yml`, uncomment `publish_mode: editorial_workflow`. Chan
 4. Add `/zh/` page routes and a language switcher in the header.
 
 English web addresses stay the same throughout.
+
+## Hosting on GitHub Pages (alternative to Cloudflare Pages)
+
+Free GitHub Pages needs a **public** repository. The workflow in `.github/workflows/deploy.yml` builds and deploys the site on every push to `main`.
+
+1. In `.github/workflows/deploy.yml`, replace `YOUR-USERNAME` with your GitHub username (lower case).
+2. Push the project to GitHub.
+3. Go to the repository → Settings → Pages → Source: **GitHub Actions**.
+4. The site appears at `https://<username>.github.io/cp-lau-trainer-site/` after the workflow finishes (Actions tab).
+5. With a custom domain: set `SITE_URL` to the domain, delete the `SITE_BASE` line, and add the domain under Settings → Pages → Custom domain.
