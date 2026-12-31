@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { t } from '../i18n';
+import gallery from '../content/gallery/gallery.json';
+const testimonials = await getCollection('testimonials');
+const photos: { image: string; caption?: string }[] = gallery.photos ?? [];
+---
+<Base title={t('gallery.title')}>
+  <section class="page-hero"><div class="wrap"><h1>{t('gallery.title')}</h1></div></section>
+  <section class="section">
+    <div class="wrap">
+      <h2>{t('home.testimonials')}</h2>
+      {testimonials.length
+        ? <div class="grid" style="margin-top:20px">{testimonials.map(q => <div class="quote"><blockquote>“{q.data.quote}”</blockquote><cite>— {q.data.name}{q.data.company && `, ${q.data.company}`}</cite></div>)}</div>
+        : <div class="empty" style="margin-top:20px">{t('gallery.noTestimonials')}</div>}
+      <h2 style="margin-top:56px">Gallery</h2>
+      {photos.length
+        ? <div class="photos" style="margin-top:20px">{photos.map(p => <figure><img src={p.image} alt={p.caption || ''} loading="lazy" />{p.caption && <figcaption>{p.caption}</figcaption>}</figure>)}</div>
+        : <div class="empty" style="margin-top:20px">{t('gallery.noPhotos')}</div>}
+    </div>
+  </section>
+</Base>

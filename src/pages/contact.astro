@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { t } from '../i18n';
+import { site, waLink } from '../lib';
+const courses = (await getCollection('courses', c => c.data.active)).sort((a, b) => a.data.order - b.data.order);
+// If no form service is set (Formspree/Tally endpoint), the form opens the visitor's email app instead.
+const action = site.formEndpoint || `mailto:${site.email}?subject=${encodeURIComponent('Training enquiry')}`;
+const enctype = site.formEndpoint ? undefined : 'text/plain';
+---
+<Base title={t('contact.title')}>
+  <section class="page-hero"><div class="wrap"><h1>{t('contact.title')}</h1><p class="lead">{t('contact.intro')}</p></div></section>
+  <section class="section">
+    <div class="wrap contact">
+      <div class="contact-card">
+        <p><strong>WhatsApp</strong><a class="btn btn-wa" style="margin-top:8px" href={waLink()} target="_blank" rel="noopener">{t('cta.whatsapp')}</a></p>
+        <p><strong>Phone</strong><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+        <p><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><strong>Location</strong>{site.location}</p>
+        {site.linkedin && <p><strong>LinkedIn</strong><a href={site.linkedin} target="_blank" rel="noopener">{site.linkedin.replace('https://www.', '')}</a></p>}
+      </div>
+      <form method="post" action={action} enctype={enctype} class="contact-card">
+        <div class="row">
+          <label>{t('contact.form.name')}<input name="name" required /></label>
+          <label>{t('contact.form.company')}<input name="company" /></label>
+        </div>
+        <div class="row">
+          <label>{t('contact.form.email')}<input type="email" name="email" required /></label>
+          <label>{t('contact.form.phone')}<input name="phone" /></label>
+        </div>
+        <label>{t('contact.form.program')}
+          <select name="program" id="program">
+            <option value="">{t('contact.form.programOther')}</option>
+            {courses.map(c => <option value={c.id}>{c.data.title}</option>)}
+          </select>
+        </label>
+        <div class="row">
+          <label>{t('contact.form.pax')}<input type="number" name="participants" min="1" /></label>
+          <label>{t('contact.form.hrdc')}<select name="hrdc"><option>Not sure</option><option>Yes</option><option>No</option></select></label>
+        </div>
+        <div class="row">
+          <label>{t('contact.form.language')}<select name="language"><option>English</option><option>Mandarin</option><option>Either</option></select></label>
+          <label>{t('contact.form.format')}<select name="format"><option>In-house</option><option>Public workshop</option><option>Online</option><option>Not sure</option></select></label>
+        </div>
+        <label>{t('contact.form.dates')}<input name="dates" placeholder="e.g. March 2027" /></label>
+        <label>{t('contact.form.message')}<textarea name="message"></textarea></label>
+        <button class="btn btn-primary" type="submit">{t('contact.form.submit')}</button>
+      </form>
+    </div>
+  </section>
+  <script is:inline>
+    const p = new URLSearchParams(location.search).get('program');
+    if (p) { const s = document.getElementById('program'); if (s) s.value = p; }
+  </script>
+</Base>

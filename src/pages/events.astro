@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import EventRow from '../components/EventRow.astro';
+import { getCollection } from 'astro:content';
+import { t } from '../i18n';
+
+const all = (await getCollection('events')).sort((a, b) => +a.data.date - +b.data.date);
+const today = new Date(new Date().toDateString());
+const upcoming = all.filter(e => e.data.date >= today && e.data.status !== 'Completed');
+const past = all.filter(e => !upcoming.includes(e)).reverse();
+---
+<Base title={t('events.title')}>
+  <section class="page-hero"><div class="wrap"><h1>{t('events.title')}</h1><p class="lead">{t('events.intro')}</p></div></section>
+  <section class="section">
+    <div class="wrap">
+      {upcoming.length ? upcoming.map(e => <EventRow event={e} />) : <div class="empty">{t('events.none')} <a href="/contact">{t('nav.contact')}</a></div>}
+      {past.length > 0 && (<>
+        <h2 style="margin-top:56px">{t('events.past')}</h2>
+        {past.map(e => <EventRow event={e} />)}
+      </>)}
+    </div>
+  </section>
+</Base>

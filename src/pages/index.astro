@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import CourseCard from '../components/CourseCard.astro';
+import EventRow from '../components/EventRow.astro';
+import { getCollection } from 'astro:content';
+import { t } from '../i18n';
+import { site, waLink } from '../lib';
+
+const courses = (await getCollection('courses', c => c.data.active)).sort((a, b) => a.data.order - b.data.order);
+const featured = courses.filter(c => c.data.featured).slice(0, 3);
+const today = new Date(new Date().toDateString());
+const events = (await getCollection('events')).filter(e => e.data.date >= today && e.data.status !== 'Completed').sort((a, b) => +a.data.date - +b.data.date).slice(0, 3);
+const testimonials = (await getCollection('testimonials')).slice(0, 3);
+---
+<Base>
+  <section class={`hero${site.heroImage ? ' with-image' : ''}`} style={site.heroImage ? `background-image:linear-gradient(90deg,rgba(20,35,60,.92),rgba(20,35,60,.55)),url(${site.heroImage})` : ''}>
+    <div class="wrap">
+      <div class="eyebrow">{site.tagline}</div>
+      <h1>{site.heroTitle}</h1>
+      <p>{site.heroText}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/courses">{t('cta.viewPrograms')}</a>
+        <a class="btn btn-light" href={waLink()} target="_blank" rel="noopener">{t('cta.whatsapp')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding:36px 0">
+    <div class="wrap">
+      <div class="eyebrow">{t('home.credentials')}</div>
+      <div class="creds">{site.credentials.map((c: string) => <span class="cred">{c}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <div class="eyebrow">{t('nav.courses')}</div>
+      <h2>{t('home.featured')}</h2>
+      <div class="grid" style="margin-top:24px">{featured.map(c => <CourseCard course={c} />)}</div>
+      <div class="btn-row"><a class="btn btn-ghost" href="/courses">{t('cta.viewAll')} →</a></div>
+    </div>
+  </section>
+
+  {events.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="eyebrow">{t('nav.events')}</div>
+        <h2>{t('home.upcoming')}</h2>
+        <div style="margin-top:24px">{events.map(e => <EventRow event={e} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {testimonials.length > 0 && (
+    <section class="section soft">
+      <div class="wrap">
+        <h2>{t('home.testimonials')}</h2>
+        <div class="grid" style="margin-top:24px">
+          {testimonials.map(q => <div class="quote"><blockquote>“{q.data.quote}”</blockquote><cite>— {q.data.name}{q.data.company && `, ${q.data.company}`}</cite></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h2>{t('home.ctaTitle')}</h2><p>{t('home.ctaText')}</p></div>
+        <div class="btn-row" style="margin:0">
+          <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">{t('cta.whatsapp')}</a>
+          <a class="btn btn-light" href="/contact">{t('cta.enquire')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

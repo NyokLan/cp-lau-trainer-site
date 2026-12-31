@@ -1,0 +1,17 @@
+---
+import { t } from '../i18n';
+import { fmtDate, waLink } from '../lib';
+const { event } = Astro.props;
+const d = event.data;
+const f = fmtDate(d.date);
+const cls = d.status === 'Open' ? 'green' : d.status === 'Full' ? '' : 'grey';
+---
+<div class="event">
+  <div class="date-tile"><b>{f.day}</b><span>{f.mon}</span></div>
+  <div>
+    <h3>{d.title}</h3>
+    <p>{f.full}{d.time && ` · ${d.time}`}{d.venue && ` · ${d.venue}`}</p>
+    <p style="margin-top:6px"><span class={`badge ${cls}`}>{d.status}</span></p>
+  </div>
+  {d.status === 'Open' && <a class="btn btn-wa" href={waLink(d.title)} target="_blank" rel="noopener">{t('events.register')}</a>}
+</div>

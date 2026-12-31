@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n';
+import { site, waLink } from '../lib';
+import * as about from '../content/about/about.md';
+const fm = about.frontmatter;
+const Content = about.Content;
+---
+<Base title={fm.title}>
+  <section class="page-hero"><div class="wrap"><div class="eyebrow">{fm.role}</div><h1>{fm.title}</h1><p class="lead">{fm.fullName}</p></div></section>
+  <section class="section">
+    <div class="wrap about">
+      <div>
+        <div class="portrait" style={fm.photo ? `background-image:url(${fm.photo})` : ''}>{!fm.photo && 'CP'}</div>
+        <div class="btn-row">
+          <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">WhatsApp</a>
+          {site.linkedin && <a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+        </div>
+      </div>
+      <div class="prose">
+        <Content />
+        {fm.mission && <p class="mission">{fm.mission}</p>}
+        <h2>{t('home.credentials')}</h2>
+        <ul class="list-check">{site.credentials.map((c: string) => <li>{c}</li>)}</ul>
+        {fm.highlights?.length > 0 && (<>
+          <h2 style="margin-top:36px">Experience</h2>
+          <ul class="list-check">{fm.highlights.map((h: string) => <li>{h}</li>)}</ul>
+        </>)}
+      </div>
+    </div>
+  </section>
+</Base>

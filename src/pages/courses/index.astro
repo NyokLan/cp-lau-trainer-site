@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { getCollection } from 'astro:content';
+import { t } from '../../i18n';
+
+const courses = (await getCollection('courses', c => c.data.active)).sort((a, b) => a.data.order - b.data.order);
+const themes = [...new Set(courses.map(c => c.data.theme))];
+---
+<Base title={t('courses.title')}>
+  <section class="page-hero"><div class="wrap"><h1>{t('courses.title')}</h1><p class="lead">{t('courses.intro')}</p></div></section>
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" id="filters">
+        <button class="on" data-f="">{t('courses.all')}</button>
+        {themes.map(th => <button data-f={th}>{th}</button>)}
+      </div>
+      <div class="grid" id="course-grid">{courses.map(c => <CourseCard course={c} />)}</div>
+    </div>
+  </section>
+  <script is:inline>
+    document.querySelectorAll('#filters button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const f = b.dataset.f;
+      document.querySelectorAll('#course-grid .card').forEach(c => { c.style.display = !f || c.dataset.theme === f ? '' : 'none'; });
+    }));
+  </script>
+</Base>

@@ -1,0 +1,21 @@
+{
+  "siteName": "CP Lau",
+  "tagline": "Corporate Trainer, Speaker & Leadership Coach",
+  "whatsapp": "60123456789",
+  "whatsappMessage": "Hi CP Lau, I would like to enquire about",
+  "phone": "+60 12-345 6789",
+  "email": "hello@example.com",
+  "location": "Selangor, Malaysia",
+  "linkedin": "https://www.linkedin.com/in/lauchuenpang",
+  "formEndpoint": "",
+  "heroTitle": "Helping leaders see themselves clearly, connect deeply and lead powerfully",
+  "heroText": "Leadership, communication and DISC programs for multinationals and SMEs, delivered in English and Mandarin.",
+  "heroImage": "",
+  "credentials": [
+    "HRD Corp Accredited Trainer",
+    "Project Management Professional (PMP)",
+    "DISC Flow Certified Trainer",
+    "Certified Practitioner of NLP (ABNLP)",
+    "Distinguished Toastmaster"
+  ]
+}

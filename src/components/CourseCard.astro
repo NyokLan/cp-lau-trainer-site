@@ -1,0 +1,18 @@
+---
+import { t } from '../i18n';
+import { themeClass } from '../lib';
+const { course } = Astro.props;
+const d = course.data;
+---
+<article class="card" data-theme={d.theme}>
+  <div class={`card-media ${themeClass(d.theme)}`} style={d.image ? `background-image:linear-gradient(rgba(20,35,60,.15),rgba(20,35,60,.65)),url(${d.image})` : ''}>{d.theme}</div>
+  <div class="card-body">
+    <h3><a href={`/courses/${course.id}`} style="text-decoration:none;color:inherit">{d.title}</a></h3>
+    <p>{d.summary}</p>
+    {d.hrdc && <div><span class="badge green">{t('courses.hrdc')}</span></div>}
+    <div class="card-foot">
+      <span class="price">{d.price || t('courses.priceOnRequest')}</span>
+      <a class="link" href={`/courses/${course.id}`}>{t('cta.details')} →</a>
+    </div>
+  </div>
+</article>
